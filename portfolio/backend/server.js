@@ -5,7 +5,6 @@ const cookieParser=require("cookie-parser")
 const path=require("path")
 const connectDB=require("./db")
 dotenv.config()
-const register = require("./routers/register")
 const api = require("./routers/api")
 const skills =require("./routers/skills")
 const details=require("./routers/details")
@@ -24,7 +23,6 @@ app.use(cors({
     credentials:true
 }))
 
-app.use("/admin",register)
 app.use("/admin",api)
 app.use("/details",details)
 app.use("/landing",landing)
