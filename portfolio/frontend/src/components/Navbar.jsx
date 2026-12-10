@@ -8,26 +8,24 @@ const Navbar = () => {
 
 	useEffect(() => {
 		const sections = document.querySelectorAll(".section")
-		let current="home"
 		const handleScroll = () => {
 			sections.forEach((section) => {
 				const top = window.scrollY;
-				const offset = section.offsetTop - 150;
+				const offset = section.offsetTop - 100;
 				const height = section.offsetHeight;
 				const id = section.getAttribute("id");
 				
 				if (top >= offset && top < offset + height) {
-					current=id
+					setActive(id)
 				}
 			})
-			setActive(current)
 		}
 
 		window.addEventListener("scroll", handleScroll);
 		handleScroll()
 
 		return (() => { window.removeEventListener("scroll", handleScroll) })
-	},[])
+	})
 
 	const links = ["home", "about", "skills", "projects", "contact"]
 
