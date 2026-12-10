@@ -8,8 +8,8 @@ const Navbar = () => {
 
 	useEffect(() => {
 		const sections = document.querySelectorAll(".section")
+		let current="home"
 		const handleScroll = () => {
-			let current="home"
 			sections.forEach((section) => {
 				const top = window.scrollY;
 				const offset = section.offsetTop - 150;
