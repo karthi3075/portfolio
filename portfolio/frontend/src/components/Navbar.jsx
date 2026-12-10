@@ -25,7 +25,7 @@ const Navbar = () => {
 		handleScroll()
 
 		return (() => { window.removeEventListener("scroll", handleScroll) })
-	})
+	},[])
 
 	const links = ["home", "about", "skills", "projects", "contact"]
 
