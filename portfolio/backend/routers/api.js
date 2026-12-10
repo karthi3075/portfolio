@@ -3,7 +3,7 @@ const User = require("../models/User")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
 const auth=require("../middlewares/auth")
-const transporter = require("../config/mail")
+const resend = require("../config/mail")
 
 const router = express.Router()
 
@@ -75,14 +75,28 @@ router.post("/logout", auth, (req, res) => {
 router.post("/send-message",async (req,res)=>{
     try{
         const {name,email,subject,message}=req.body
-        await transporter.sendMail({
-            from:process.env.email,
-            to:process.env.email,
-            replyTo:email,
-            subject:subject,
-            text:`my name is ${name} my email id is: ${email} this message from your portfolio your message content is: ${message}`
-        })
-        res.status(200).json({
+        const { data, error } = await resend.emails.send({
+            from: "Portfolio <onboarding@resend.dev>",
+            to: [process.env.email],
+            replyTo: email,
+            subject: subject,
+            text: `
+                Name: ${name}
+                Email: ${email}
+                Subject: ${subject}
+
+                Message: ${message}
+            `
+        });
+
+        if (error) {
+            console.log(error);
+            return res.status(400).json({
+                status: false,
+                message: "Email not sent"
+            });
+        }
+         res.status(200).json({
             status:true,
             message:"mail send successfully"
         })
