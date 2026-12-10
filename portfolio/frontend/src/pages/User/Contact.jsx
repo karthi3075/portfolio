@@ -33,11 +33,16 @@ const Contact = () => {
 
     const onSubmit = async (data) => {
         setBtnLoading(true)
-        const response=await axios.post(`${import.meta.env.VITE_BASE_URL}/admin/send-message`,data)
-        if(response.data.status){
-            toast.success("mail send successfully")
-        }else{
-            toast.error("There is an problem to send mail")
+        try{
+            const response=await axios.post(`${import.meta.env.VITE_BASE_URL}/admin/send-message`,data)
+            setBtnLoading(false)
+            if(response.data.status){
+                toast.success("mail send successfully")
+            }else{
+                toast.error("problem to send mail contact whatsapp")
+            }
+        }catch(error){
+            toast.error("problem to send mail contact whatsapp")
         }
         setBtnLoading(false)
     }
