@@ -37,6 +37,7 @@ const Contact = () => {
             const response=await axios.post(`${import.meta.env.VITE_BASE_URL}/admin/send-message`,data)
             setBtnLoading(false)
             if(response.data.status){
+                reset()
                 toast.success("mail send successfully")
             }else{
                 toast.error("problem to send mail contact whatsapp")
