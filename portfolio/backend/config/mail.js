@@ -1,21 +1,5 @@
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 
-const transporter = nodemailer.createTransport({
-  host: "smtp.gmail.com",
-  port: 587,
-  secure: false,
-  auth: {
-    user: process.env.email,
-    pass: process.env.password,
-  },
-});
+const resend = new Resend(process.env.email_api_key);
 
-transporter.verify((error, success) => {
-  if (error) {
-    console.error("Nodemailer configuration error:", error);
-  } else {
-    console.log("Nodemailer is ready");
-  }
-});
-
-module.exports = transporter;
+module.exports = resend;
