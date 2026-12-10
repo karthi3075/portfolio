@@ -9,16 +9,18 @@ const Navbar = () => {
 	useEffect(() => {
 		const sections = document.querySelectorAll(".section")
 		const handleScroll = () => {
+			let current="home"
 			sections.forEach((section) => {
 				const top = window.scrollY;
-				const offset = section.offsetTop - 100;
+				const offset = section.offsetTop - 150;
 				const height = section.offsetHeight;
 				const id = section.getAttribute("id");
-
+				
 				if (top >= offset && top < offset + height) {
-					setActive(id);
+					current=id
 				}
 			})
+			setActive(current)
 		}
 
 		window.addEventListener("scroll", handleScroll);
